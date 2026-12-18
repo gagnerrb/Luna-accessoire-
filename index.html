@@ -143,6 +143,8 @@
     .footer { background: var(--text-main); color: rgba(250,249,246,0.85); padding: 52px 0 24px; }
     .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.1); }
     .footer h4 { color: var(--gold); margin-bottom: 12px; }
+    .footer-links { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .footer-links a { color: rgba(250,249,246,0.85); text-decoration: underline; word-break: break-all; }
     .footer-bottom { padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.84rem; }
     .admin-trigger-btn { padding: 6px 14px; border-radius: var(--radius-pill); border: 1px solid rgba(197,160,89,0.35); color: var(--gold); font-size: 0.8rem; font-weight: 600; background: rgba(197,160,89,0.08); }
     .toast { position: fixed; bottom: 24px; right: 24px; z-index: 200; background: var(--text-main); color: var(--bg-ivory); padding: 12px 20px; border-radius: var(--radius-pill); border-right: 4px solid var(--gold); opacity: 0; transform: translateY(16px); pointer-events: none; transition: var(--transition); }
@@ -249,7 +251,15 @@
       <div class="footer-grid">
         <div><div class="brand-title" style="color:#fff;">لينا أكسسوار</div><p style="margin-top:10px;color:rgba(250,249,246,0.7);">مجوهرات، هدايا وعطور فاخرة.</p></div>
         <div><h4>الموقع</h4><p>بجانب بريكي للعطور مقابل بازار بطاط</p><p>السبت – الخميس: 09:30 – 20:00</p></div>
-        <div><h4>التواصل</h4><p id="footerPhoneDisplay" dir="ltr">+213 550 00 00 00</p></div>
+        <div>
+          <h4>التواصل</h4>
+          <p id="footerPhoneDisplay" dir="ltr">+213672833375</p>
+          <div class="footer-links">
+            <a href="https://www.facebook.com/Lunaaccessoires2026" target="_blank" rel="noopener noreferrer">فيس بوك</a>
+            <a href="https://www.instagram.com/luna_accessoires2026?hvrq=bDQzdzRkY281OXpm" target="_blank" rel="noopener noreferrer">انستغرام</a>
+            <a href="https://www.tiktok.com/@lunaaccessoiresdz?_r=1&_t=ZS-9CKZXt81vaU" target="_blank" rel="noopener noreferrer">تيك توك</a>
+          </div>
+        </div>
       </div>
       <div class="footer-bottom">
         <span>© <span id="yearSpan"></span> لينا أكسسوار | Lina accessoire</span>
