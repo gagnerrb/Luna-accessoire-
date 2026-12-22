@@ -490,5 +490,55 @@ function ndel(id){dlg('حذف هذه الملاحظة؟',false,()=>{db.notes=db.
 const usage=()=>{try{return Math.round(JSON.stringify(db).length/45000)}catch(e){return 0}};
 render();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://yueqjclcpxxobtfwzndx.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_w64SfxJgy46RLpbBhvYckw_XDNZUDRk';
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  // 1) Fetch active public products for storefront
+  async function fetchPublicProducts() {
+    const { data, error } = await sb
+      .from('products')
+      .select('*')
+      .eq('is_active', true)
+      .order('sort_order', { ascending: true })
+      .order('updated_at', { ascending: false });
+    if (error) throw error;
+    return data || [];
+  }
+
+  // 2) Admin sign-in (email & password from Authentication > Users)
+  async function signInAdmin(email, password) {
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    return data.user;
+  }
+
+  // 3) Upload product image to product-images bucket and return public URL
+  async function uploadProductImage(file, productId) {
+    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+    const path = `${productId}/${Date.now()}.${ext}`;
+    const { error } = await sb.storage
+      .from('product-images')
+      .upload(path, file, { upsert: true });
+    if (error) throw error;
+    const { data } = sb.storage.from('product-images').getPublicUrl(path);
+    return data.publicUrl;
+  }
+
+  // 4) Insert or update product (requires active admin session)
+  async function upsertProduct(product) {
+    const { data, error } = await sb
+      .from('products')
+      .upsert(product, { onConflict: 'id' })
+      .select()
+      .single();
+    if (error) throw error;
+    return data;
+  }
+</script>
+
+
 </body>
 </html>
